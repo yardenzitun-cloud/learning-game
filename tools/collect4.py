@@ -7,7 +7,7 @@ JS=r'''()=>{
  S.profiles=[];for(const tr in plan)for(const g of ['m','f'])S.profiles.push({id:tr+'_'+g,name:'x',gender:g,track:tr,char:'fox'});buildKids();
  for(const tr in plan)for(const g of ['m','f']){cur.kid=tr+'_'+g;TR=tr;const K=KIDS[cur.kid];
   for(const s of plan[tr]){SUBJECTS[s].stages.forEach((st,i)=>{
-   if(st.L){const sl=typeof st.L==='function'?st.L():st.L;sl.forEach(x=>{(x.say||[x.t.replace(/<[^>]+>/g,'')]).forEach(p=>add(p));const d=document.createElement('div');d.innerHTML=x.v||'';d.querySelectorAll('[data-he]').forEach(e=>add(e.dataset.he));d.querySelectorAll('[data-en]').forEach(e=>add({t:e.dataset.en,l:'en'}));});}
+   if(st.L){const sl=typeof st.L==='function'?st.L():st.L;sl.forEach(x=>{(x.en||[]).forEach(w=>add({t:w,l:'en'}));(x.say||[x.t.replace(/<[^>]+>/g,'')]).forEach(p=>add(p));const d=document.createElement('div');d.innerHTML=x.v||'';d.querySelectorAll('[data-he]').forEach(e=>add(e.dataset.he));d.querySelectorAll('[data-en]').forEach(e=>add({t:e.dataset.en,l:'en'}));});}
    if(st.W)st.W.forEach(w=>add({t:w[0],l:'en'}));
    if(st.mem){st.mem.items().forEach(it=>add(it.say));return;}
    const dyn=['math5','mult5','math2','math3'].includes(s)||st.dyn;const ok=t=>!(dyn&&/\d/.test(typeof t==='string'?t:t.t));
